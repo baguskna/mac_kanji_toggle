@@ -1,0 +1,7 @@
+KanjiBar.xcodeproj/
+DerivedData/
+build/
+.build/
+xcuserdata/
+*.xcuserstate
+.DS_Store

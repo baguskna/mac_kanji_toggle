@@ -1,0 +1,62 @@
+name: KanjiBar
+options:
+  bundleIdPrefix: com.baguskna
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  KanjiBar:
+    type: application
+    platform: iOS
+    sources:
+      - path: KanjiBar
+      - path: Shared
+      - path: Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.baguskna.kanjibar
+        PRODUCT_NAME: KanjiBar
+        INFOPLIST_FILE: KanjiBar/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KanjiBar/KanjiBar.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+    dependencies:
+      - target: KanjiBarWidgetExtension
+        embed: true
+        codeSign: true
+    scheme:
+      testTargets: []
+
+  KanjiBarWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: KanjiBarWidget
+      - path: Shared
+      - path: Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.baguskna.kanjibar.widget
+        PRODUCT_NAME: KanjiBarWidget
+        INFOPLIST_FILE: KanjiBarWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: KanjiBarWidget/KanjiBarWidget.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
