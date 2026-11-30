@@ -56,6 +56,23 @@ See [docs/HOMEBREW.md](docs/HOMEBREW.md) for the full release process, the
 end-user install flow, and what is required to get into the official
 `Homebrew/homebrew-cask` repository.
 
+## iPhone Lock Screen widget
+
+There is also an iOS 17 Lock Screen widget in [`ios/`](ios/README.md). It shows
+the same N5–N3 kanji and kotoba decks as an `accessoryRectangular` widget, rotates
+on a 15-minute WidgetKit timeline, and has an **Next** button for an immediate
+change. A small SwiftUI host app previews the cards and mirrors the macOS
+5-second auto-switch.
+
+```bash
+cd ios
+xcodegen generate
+open KanjiBar.xcodeproj
+```
+
+Xcode 15+ is required. See [`ios/README.md`](ios/README.md) for signing, App
+Group setup, and Lock Screen installation.
+
 ## Use
 
 - The menu bar title shows the kanji/word, its **furigana** and its **romaji**
@@ -220,6 +237,14 @@ dist/KanjiBar.app/Contents/MacOS/KanjiBar --logfile /tmp/kb.log
 
 `--snapshot` renders one card to PNG headlessly, which is handy for design
 iterations and for regenerating the images in `docs/`.
+
+## Appearance
+
+The card follows the system appearance. Light mode uses the native macOS palette;
+dark mode uses the **Matcha Pop** palette — a deep forest face (`#0E1512`) with a
+lime accent (`#C8F751`), warm off-white type (`#F2F7EE`), and level-tinted badges.
+The accent is reserved for the Copy action and the mode pill so the primary
+action stays unambiguous. All text pairs meet WCAG AA in both appearances.
 
 `KB_DEBUG_FRAME=1` in the environment prints panel geometry and menu bar title
 changes to stderr — useful when tuning layout.

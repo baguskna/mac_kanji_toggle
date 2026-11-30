@@ -75,22 +75,129 @@ static void DrawPill(NSRect rect, NSColor *fill, NSString *text, NSFont *font,
     Draw(a, NSMakeRect(rect.origin.x, NSMidY(rect) - h / 2.0, rect.size.width, h));
 }
 
+// MARK: - Theme
+//
+// Light keeps the native macOS palette. Dark uses "Matcha Pop": deep forest
+// with a lime accent, which is the palette picked from the design proposals.
+
+static NSColor *SRGB(CGFloat r, CGFloat g, CGFloat b) {
+    return [NSColor colorWithSRGBRed:r / 255.0 green:g / 255.0 blue:b / 255.0 alpha:1.0];
+}
+
+static BOOL KBIsDarkAppearance(NSAppearance *appearance) {
+    NSAppearance *a = appearance ?: [NSApp effectiveAppearance];
+    NSString *name = [a bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua,
+                                                            NSAppearanceNameDarkAqua]];
+    return [name isEqualToString:NSAppearanceNameDarkAqua];
+}
+
+typedef struct {
+    BOOL dark;
+    NSColor *cardBG;
+    NSColor *text;
+    NSColor *secondary;
+    NSColor *tertiary;
+    NSColor *separator;
+    NSColor *accent;
+    NSColor *accentText;
+    NSColor *modePillFill;
+    NSColor *modePillText;
+    NSColor *navFill;
+    NSColor *navStroke;
+    NSColor *navText;
+    NSColor *plainFill;
+    NSColor *plainStroke;
+    NSColor *plainText;
+    NSColor *primaryFill;
+    NSColor *primaryText;
+} KBTheme;
+
+static KBTheme KBThemeMake(BOOL dark) {
+    KBTheme t;
+    t.dark = dark;
+    if (dark) {
+        t.cardBG        = SRGB(14, 21, 18);
+        t.text          = SRGB(242, 247, 238);
+        t.secondary     = SRGB(185, 200, 182);
+        t.tertiary      = SRGB(147, 168, 143);
+        t.separator     = SRGB(34, 48, 42);
+        t.accent        = SRGB(200, 247, 81);
+        t.accentText    = SRGB(16, 26, 10);
+        t.modePillFill  = SRGB(24, 39, 29);
+        t.modePillText  = t.accent;
+        t.navFill       = SRGB(27, 38, 32);
+        t.navStroke     = SRGB(43, 58, 48);
+        t.navText       = SRGB(220, 235, 213);
+        t.plainFill     = SRGB(27, 38, 32);
+        t.plainStroke   = SRGB(43, 58, 48);
+        t.plainText     = SRGB(220, 235, 213);
+        t.primaryFill   = t.accent;
+        t.primaryText   = t.accentText;
+    } else {
+        t.cardBG        = [NSColor windowBackgroundColor];
+        t.text          = [NSColor labelColor];
+        t.secondary     = [NSColor secondaryLabelColor];
+        t.tertiary      = [NSColor tertiaryLabelColor];
+        t.separator     = [NSColor separatorColor];
+        t.accent        = [NSColor controlAccentColor];
+        t.accentText    = [NSColor whiteColor];
+        t.modePillFill  = [[NSColor controlAccentColor] colorWithAlphaComponent:0.15];
+        t.modePillText  = [NSColor controlAccentColor];
+        t.navFill       = [[NSColor labelColor] colorWithAlphaComponent:0.065];
+        t.navStroke     = [[NSColor labelColor] colorWithAlphaComponent:0.12];
+        t.navText       = [[NSColor labelColor] colorWithAlphaComponent:0.90];
+        t.plainFill     = [[NSColor labelColor] colorWithAlphaComponent:0.055];
+        t.plainStroke   = [[NSColor labelColor] colorWithAlphaComponent:0.10];
+        t.plainText     = [[NSColor labelColor] colorWithAlphaComponent:0.85];
+        t.primaryFill   = [[NSColor labelColor] colorWithAlphaComponent:0.055];
+        t.primaryText   = [[NSColor labelColor] colorWithAlphaComponent:0.85];
+    }
+    return t;
+}
+
+// Badge colours: level-tinted in dark, system colours in light.
+static void KBBadgeColors(const KBTheme *t, NSString *badge,
+                          NSColor **fill, NSColor **text) {
+    if (t->dark) {
+        if ([badge isEqualToString:@"N5"]) {
+            *fill = SRGB(27, 46, 31);
+            *text = SRGB(169, 232, 131);
+        } else if ([badge isEqualToString:@"N4"]) {
+            *fill = SRGB(26, 33, 64);
+            *text = SRGB(157, 182, 255);
+        } else {
+            *fill = SRGB(58, 26, 34);
+            *text = SRGB(255, 157, 176);
+        }
+    } else {
+        *fill = [NSColor systemOrangeColor];
+        if ([badge isEqualToString:@"N5"]) {
+            *fill = [NSColor systemGreenColor];
+        } else if ([badge isEqualToString:@"N4"]) {
+            *fill = [NSColor systemBlueColor];
+        }
+        *text = [NSColor whiteColor];
+    }
+}
+
 // Button kinds for the footer.
 typedef NS_ENUM(NSInteger, KBButtonKind) {
     KBButtonPlain = 0,      // quiet frosted capsule
     KBButtonNavigation = 1, // matched prev/next capsule
+    KBButtonOutline = 2,    // quiet capsule with an accent hairline
+    KBButtonPrimary = 3,    // filled accent action
 };
 
 // hover/press are 0..1 animation states driven by KBCardView.
 static void DrawButton(NSRect rect, NSString *title, KBButtonKind kind,
-                       CGFloat hover, CGFloat press) {
+                       CGFloat hover, CGFloat press, const KBTheme *t) {
     if (rect.size.width <= 0 || rect.size.height <= 0) return;
     // Press dips the capsule slightly; hover lifts the fill.
     NSRect r = NSInsetRect(rect, press * 0.8, press * 0.8);
     CGFloat radius = r.size.height / 2.0;
     NSBezierPath *p = [NSBezierPath bezierPathWithRoundedRect:r xRadius:radius yRadius:radius];
 
-    NSColor *accent = [NSColor controlAccentColor];
+    NSColor *accent = t->accent;
     NSColor *fg;
     if (kind == KBButtonNavigation) {
         // Prev/next are a matched pair. They stay neutral at rest and only
@@ -105,21 +212,55 @@ static void DrawButton(NSRect rect, NSString *title, KBButtonKind kind,
             [p stroke];
             fg = accent;
         } else {
-            [[[NSColor labelColor] colorWithAlphaComponent:0.065] setFill];
+            [t->navFill setFill];
             [p fill];
-            [[[NSColor labelColor] colorWithAlphaComponent:0.12] setStroke];
+            [t->navStroke setStroke];
             p.lineWidth = 1.0;
             [p stroke];
-            fg = [[NSColor labelColor] colorWithAlphaComponent:0.90];
+            fg = t->navText;
+            if (t->dark && hover > 0.01) {
+                [[NSColor colorWithWhite:1.0 alpha:0.05 * hover] setFill];
+                [p fill];
+            }
         }
+    } else if (kind == KBButtonPrimary) {
+        [t->primaryFill setFill];
+        [p fill];
+        if (t->dark && hover > 0.01) {
+            [[NSColor colorWithWhite:1.0 alpha:0.10 * hover] setFill];
+            [p fill];
+        }
+        fg = t->primaryText;
+    } else if (kind == KBButtonOutline) {
+        [t->plainFill setFill];
+        [p fill];
+        [[accent colorWithAlphaComponent:(t->dark ? 0.75 + 0.25 * hover : 0.0)] setStroke];
+        if (t->dark) {
+            p.lineWidth = 1.0;
+            [p stroke];
+        }
+        fg = t->plainText;
     } else {
         CGFloat alpha = 0.055 + 0.075 * hover + 0.06 * press;
-        [[[NSColor labelColor] colorWithAlphaComponent:alpha] setFill];
-        [p fill];
-        [[[NSColor labelColor] colorWithAlphaComponent:(0.10 + 0.10 * hover)] setStroke];
-        p.lineWidth = 1.0;
-        [p stroke];
-        fg = [[NSColor labelColor] colorWithAlphaComponent:0.85 + 0.15 * hover];
+        if (t->dark) {
+            [t->plainFill setFill];
+            [p fill];
+            if (hover > 0.01 || press > 0.01) {
+                [[NSColor colorWithWhite:1.0 alpha:(0.05 * hover + 0.04 * press)] setFill];
+                [p fill];
+            }
+            [t->plainStroke setStroke];
+            p.lineWidth = 1.0;
+            [p stroke];
+            fg = t->plainText;
+        } else {
+            [[[NSColor labelColor] colorWithAlphaComponent:alpha] setFill];
+            [p fill];
+            [[[NSColor labelColor] colorWithAlphaComponent:(0.10 + 0.10 * hover)] setStroke];
+            p.lineWidth = 1.0;
+            [p stroke];
+            fg = [[NSColor labelColor] colorWithAlphaComponent:0.85 + 0.15 * hover];
+        }
     }
 
     NSFont *font = (kind == KBButtonNavigation)
@@ -130,8 +271,8 @@ static void DrawButton(NSRect rect, NSString *title, KBButtonKind kind,
     Draw(a, NSMakeRect(r.origin.x, NSMidY(r) - h / 2.0, r.size.width, h));
 }
 
-static void DrawSeparator(NSRect rect) {
-    [[[NSColor separatorColor] colorWithAlphaComponent:0.8] setFill];
+static void DrawSeparator(NSRect rect, const KBTheme *t) {
+    [[t->separator colorWithAlphaComponent:0.8] setFill];
     NSRectFill(rect);
 }
 
@@ -588,45 +729,44 @@ static NSEvent *HandleKey(NSEvent *event);
 - (void)drawRect:(NSRect)dirtyRect {
     if (!_card) return;
 
+    KBTheme theme = KBThemeMake(KBIsDarkAppearance(self.effectiveAppearance));
+    const KBTheme *t = &theme;
+
     if (_embedded) {
         // The popover's own material is very translucent on current macOS; an
         // opaque face keeps the kanji crisp over whatever is behind the menu
         // bar, while the popover still supplies border, shadow and arrow.
-        [[NSColor windowBackgroundColor] setFill];
+        [t->cardBG setFill];
         NSRectFill(self.bounds);
     } else {
         // Standalone chrome (used for the PNG snapshots).
         NSBezierPath *cardPath = [NSBezierPath bezierPathWithRoundedRect:_cardRect
                                                                  xRadius:14
                                                                  yRadius:14];
-        [[[NSColor windowBackgroundColor] colorWithAlphaComponent:0.99] setFill];
+        [[t->cardBG colorWithAlphaComponent:0.99] setFill];
         [cardPath fill];
-        [[[NSColor separatorColor] colorWithAlphaComponent:0.9] setStroke];
+        [[t->separator colorWithAlphaComponent:0.9] setStroke];
         cardPath.lineWidth = 1.0;
         [cardPath stroke];
     }
 
     // Header.
-    DrawPill(_modePill, [[NSColor controlAccentColor] colorWithAlphaComponent:0.15],
+    DrawPill(_modePill, t->modePillFill,
              Str(_card, @"modeLabel"), SysFont(9.5, NSFontWeightSemibold),
-             [NSColor controlAccentColor], 1.4);
+             t->modePillText, 1.4);
     NSString *badge = Str(_card, @"badge");
-    NSColor *badgeColor = [NSColor systemOrangeColor]; // N3
-    if ([badge isEqualToString:@"N5"]) {
-        badgeColor = [NSColor systemGreenColor];
-    } else if ([badge isEqualToString:@"N4"]) {
-        badgeColor = [NSColor systemBlueColor];
-    }
-    DrawPill(_badgePill, badgeColor, badge,
-             SysFont(10.5, NSFontWeightBold), [NSColor whiteColor], 0.6);
+    NSColor *badgeFill = nil, *badgeText = nil;
+    KBBadgeColors(t, badge, &badgeFill, &badgeText);
+    DrawPill(_badgePill, badgeFill, badge,
+             SysFont(10.5, NSFontWeightBold), badgeText, 0.6);
 
     // Headword + meta.
     CGFloat headwordSize = _isKanji ? 58.0 : 40.0;
     Draw(Text(Str(_card, @"headword"), SysFont(headwordSize, NSFontWeightSemibold),
-              [NSColor labelColor], NSTextAlignmentCenter, 0), _headwordRect);
+              t->text, NSTextAlignmentCenter, 0), _headwordRect);
     NSString *meta = Str(_card, @"meta");
     if (meta.length > 0) {
-        Draw(Text(meta, SysFont(10.5, NSFontWeightMedium), [NSColor tertiaryLabelColor],
+        Draw(Text(meta, SysFont(10.5, NSFontWeightMedium), t->tertiary,
                   NSTextAlignmentCenter, 0.2), _metaRect);
     }
 
@@ -641,26 +781,26 @@ static NSEvent *HandleKey(NSEvent *event);
         NSString *value = Str(_card, valueKeys[i]);
         if (value.length == 0) continue;
         Draw(Text([Str(_card, labelKeys[i]) uppercaseString], SysFont(9.5, NSFontWeightSemibold),
-                  [NSColor tertiaryLabelColor], NSTextAlignmentCenter, 1.1), labelRects[i]);
-        Draw(Text(value, SysFont(20.0, NSFontWeightMedium), [NSColor labelColor],
+                  t->tertiary, NSTextAlignmentCenter, 1.1), labelRects[i]);
+        Draw(Text(value, SysFont(20.0, NSFontWeightMedium), t->text,
                   NSTextAlignmentCenter, 0.5), valueRects[i]);
         NSString *romaji = Str(_card, romajiKeys[i]);
         if (romaji.length > 0) {
-            Draw(Text(romaji, MonoFont(12.5), [NSColor secondaryLabelColor],
+            Draw(Text(romaji, MonoFont(12.5), t->secondary,
                       NSTextAlignmentCenter, 0), romajiRects[i]);
         }
     }
 
     // Meaning.
-    Draw(Text(Str(_card, @"meaning"), SysFont(15.5, NSFontWeightRegular), [NSColor labelColor],
+    Draw(Text(Str(_card, @"meaning"), SysFont(15.5, NSFontWeightRegular), t->text,
               NSTextAlignmentCenter, 0.2), _meaningRect);
 
     // Divider + section title.
-    DrawSeparator(_divider1Rect);
+    DrawSeparator(_divider1Rect, t);
     NSString *section = Str(_card, @"section");
     if (section.length > 0) {
         Draw(Text([section uppercaseString], SysFont(9.5, NSFontWeightSemibold),
-                  [NSColor tertiaryLabelColor], NSTextAlignmentLeft, 1.2), _sectionRect);
+                  t->tertiary, NSTextAlignmentLeft, 1.2), _sectionRect);
     }
 
     // Compound rows.
@@ -673,42 +813,42 @@ static NSEvent *HandleKey(NSEvent *event);
         NSString *tail = Str(item, @"tail");
 
         NSAttributedString *headA = Text(head, SysFont(16.0, NSFontWeightSemibold),
-                                         [NSColor labelColor], NSTextAlignmentLeft, 0.3);
+                                         t->text, NSTextAlignmentLeft, 0.3);
         CGFloat headW = TextWidth(headA);
         Draw(headA, NSMakeRect(_margin + kPadding, rowY, headW, 20));
 
         NSAttributedString *subA = Text(sub, SysFont(12.5, NSFontWeightRegular),
-                                        [NSColor secondaryLabelColor], NSTextAlignmentLeft, 0);
+                                        t->secondary, NSTextAlignmentLeft, 0);
         CGFloat subW = MIN(TextWidth(subA), kContentWidth - headW - 8);
         Draw(subA, NSMakeRect(_margin + kPadding + headW + 8, rowY + 2, subW, 18));
 
         NSAttributedString *tailA = Text(tail, SysFont(12.0, NSFontWeightRegular),
-                                         [NSColor secondaryLabelColor], NSTextAlignmentLeft, 0);
+                                         t->secondary, NSTextAlignmentLeft, 0);
         Draw(tailA, NSMakeRect(_margin + kPadding, rowY + 21, kContentWidth, 16));
     }
 
     // Example.
     if (_exampleJPRect.size.height > 0) {
-        Draw(Text(Str(_card, @"exampleJP"), SysFont(14.5, NSFontWeightRegular), [NSColor labelColor],
+        Draw(Text(Str(_card, @"exampleJP"), SysFont(14.5, NSFontWeightRegular), t->text,
                   NSTextAlignmentLeft, 0), _exampleJPRect);
         NSString *kana = Str(_card, @"exampleKana");
         if (kana.length > 0) {
-            Draw(Text(kana, SysFont(11.5, NSFontWeightRegular), [NSColor tertiaryLabelColor],
+            Draw(Text(kana, SysFont(11.5, NSFontWeightRegular), t->tertiary,
                       NSTextAlignmentLeft, 0), _exampleKanaRect);
         }
         Draw(Text(Str(_card, @"exampleEN"), SysFont(12.5, NSFontWeightRegular),
-                  [NSColor secondaryLabelColor], NSTextAlignmentLeft, 0), _exampleENRect);
+                  t->secondary, NSTextAlignmentLeft, 0), _exampleENRect);
     }
 
     // Footer.
-    DrawSeparator(_divider2Rect);
-    DrawButton(_prevButtonRect, @"‹", KBButtonNavigation, _hoverAmt[0], _pressAmt[0]);
-    DrawButton(_nextButtonRect, @"›", KBButtonNavigation, _hoverAmt[1], _pressAmt[1]);
-    DrawButton(_modeButtonRect, [self modeButtonTitle], KBButtonPlain, _hoverAmt[2], _pressAmt[2]);
-    DrawButton(_copyButtonRect, _copied ? @"✓ Copied" : @"Copy", KBButtonPlain,
-               _hoverAmt[3], _pressAmt[3]);
+    DrawSeparator(_divider2Rect, t);
+    DrawButton(_prevButtonRect, @"‹", KBButtonNavigation, _hoverAmt[0], _pressAmt[0], t);
+    DrawButton(_nextButtonRect, @"›", KBButtonNavigation, _hoverAmt[1], _pressAmt[1], t);
+    DrawButton(_modeButtonRect, [self modeButtonTitle], KBButtonOutline, _hoverAmt[2], _pressAmt[2], t);
+    DrawButton(_copyButtonRect, _copied ? @"✓ Copied" : @"Copy", KBButtonPrimary,
+               _hoverAmt[3], _pressAmt[3], t);
     Draw(Text(@"← → cards   T mode   Esc close", SysFont(10.0, NSFontWeightRegular),
-              [NSColor tertiaryLabelColor], NSTextAlignmentCenter, 0), _hintRect);
+              t->tertiary, NSTextAlignmentCenter, 0), _hintRect);
 }
 
 - (void)mouseDown:(NSEvent *)event {
