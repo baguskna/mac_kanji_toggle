@@ -15,6 +15,8 @@ Tools — Xcode is not required.
 
 ![Live panel](docs/panel-live.png)
 
+Current release: **1.0.4** — [release notes and download](https://github.com/baguskna/mac_kanji_toggle/releases/tag/v1.0.4).
+
 ## Install with Homebrew (recommended)
 
 ```bash
@@ -27,6 +29,11 @@ The cask installs `KanjiBar.app` into `/Applications` and clears the quarantine
 flag left by the download (releases are ad-hoc signed for now, not notarized).
 Update with `brew upgrade --cask kanjibar`; remove with
 `brew uninstall --cask kanjibar && brew untap baguskna/tap`.
+
+Dark appearance uses the Matcha Pop palette (deep forest with a lime accent);
+light appearance keeps the native macOS palette. See [Appearance](#appearance).
+
+![Dark card](docs/card-kanji-dark.png)
 
 ## Build from source
 
@@ -48,8 +55,14 @@ its state in `~/Library/Application Support/KanjiBar/state.json`.
 
 ```bash
 ./scripts/package-release.sh            # builds dist/KanjiBar-<VERSION>.zip, stamps Casks/kanjibar.rb
-gh release create v$(cat VERSION) dist/KanjiBar-$(cat VERSION).zip --generate-notes
-cp Casks/kanjibar.rb ../homebrew-tap/Casks/   # then commit/push the tap
+git commit -am "Release $(cat VERSION)" && git push
+git tag -a v$(cat VERSION) -m "KanjiBar $(cat VERSION)" && git push origin v$(cat VERSION)
+gh release create v$(cat VERSION) dist/KanjiBar-$(cat VERSION).zip \
+  --title "KanjiBar $(cat VERSION)" --generate-notes
+brew tap baguskna/tap                    # clone/update the tap if needed
+cp Casks/kanjibar.rb "$(brew --repository baguskna/tap)/Casks/"
+# commit and push the tap, then verify with:
+brew upgrade --cask baguskna/tap/kanjibar && brew info --cask baguskna/tap/kanjibar
 ```
 
 See [docs/HOMEBREW.md](docs/HOMEBREW.md) for the full release process, the
