@@ -30,10 +30,8 @@ flag left by the download (releases are ad-hoc signed for now, not notarized).
 Update with `brew upgrade --cask kanjibar`; remove with
 `brew uninstall --cask kanjibar && brew untap baguskna/tap`.
 
-Dark appearance uses the Matcha Pop palette (deep forest with a lime accent);
-light appearance keeps the native macOS palette. See [Appearance](#appearance).
-
-![Dark card](docs/card-kanji-dark.png)
+The card always uses the Matcha Pop palette (deep forest with a lime accent),
+regardless of your macOS appearance. See [Appearance](#appearance).
 
 ## Build from source
 
@@ -253,11 +251,11 @@ iterations and for regenerating the images in `docs/`.
 
 ## Appearance
 
-The card follows the system appearance. Light mode uses the native macOS palette;
-dark mode uses the **Matcha Pop** palette — a deep forest face (`#0E1512`) with a
-lime accent (`#C8F751`), warm off-white type (`#F2F7EE`), and level-tinted badges.
-The accent is reserved for the Copy action and the mode pill so the primary
-action stays unambiguous. All text pairs meet WCAG AA in both appearances.
+The card always uses the **Matcha Pop** palette, regardless of the system
+appearance — a deep forest face (`#0E1512`) with a lime accent (`#C8F751`), warm
+off-white type (`#F2F7EE`), and level-tinted badges. The accent is reserved for
+the Copy action and the mode pill so the primary action stays unambiguous. All
+text pairs meet WCAG AA.
 
 `KB_DEBUG_FRAME=1` in the environment prints panel geometry and menu bar title
 changes to stderr — useful when tuning layout.

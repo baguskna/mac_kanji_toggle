@@ -77,18 +77,11 @@ static void DrawPill(NSRect rect, NSColor *fill, NSString *text, NSFont *font,
 
 // MARK: - Theme
 //
-// Light keeps the native macOS palette. Dark uses "Matcha Pop": deep forest
-// with a lime accent, which is the palette picked from the design proposals.
+// "Matcha Pop" is used in every system appearance: deep forest with a lime
+// accent, which is the palette picked from the design proposals.
 
 static NSColor *SRGB(CGFloat r, CGFloat g, CGFloat b) {
     return [NSColor colorWithSRGBRed:r / 255.0 green:g / 255.0 blue:b / 255.0 alpha:1.0];
-}
-
-static BOOL KBIsDarkAppearance(NSAppearance *appearance) {
-    NSAppearance *a = appearance ?: [NSApp effectiveAppearance];
-    NSString *name = [a bestMatchFromAppearancesWithNames:@[NSAppearanceNameAqua,
-                                                            NSAppearanceNameDarkAqua]];
-    return [name isEqualToString:NSAppearanceNameDarkAqua];
 }
 
 typedef struct {
@@ -112,71 +105,40 @@ typedef struct {
     NSColor *primaryText;
 } KBTheme;
 
-static KBTheme KBThemeMake(BOOL dark) {
+static KBTheme KBThemeMake(void) {
     KBTheme t;
-    t.dark = dark;
-    if (dark) {
-        t.cardBG        = SRGB(14, 21, 18);
-        t.text          = SRGB(242, 247, 238);
-        t.secondary     = SRGB(185, 200, 182);
-        t.tertiary      = SRGB(147, 168, 143);
-        t.separator     = SRGB(34, 48, 42);
-        t.accent        = SRGB(200, 247, 81);
-        t.accentText    = SRGB(16, 26, 10);
-        t.modePillFill  = SRGB(24, 39, 29);
-        t.modePillText  = t.accent;
-        t.navFill       = SRGB(27, 38, 32);
-        t.navStroke     = SRGB(43, 58, 48);
-        t.navText       = SRGB(220, 235, 213);
-        t.plainFill     = SRGB(27, 38, 32);
-        t.plainStroke   = SRGB(43, 58, 48);
-        t.plainText     = SRGB(220, 235, 213);
-        t.primaryFill   = t.accent;
-        t.primaryText   = t.accentText;
-    } else {
-        t.cardBG        = [NSColor windowBackgroundColor];
-        t.text          = [NSColor labelColor];
-        t.secondary     = [NSColor secondaryLabelColor];
-        t.tertiary      = [NSColor tertiaryLabelColor];
-        t.separator     = [NSColor separatorColor];
-        t.accent        = [NSColor controlAccentColor];
-        t.accentText    = [NSColor whiteColor];
-        t.modePillFill  = [[NSColor controlAccentColor] colorWithAlphaComponent:0.15];
-        t.modePillText  = [NSColor controlAccentColor];
-        t.navFill       = [[NSColor labelColor] colorWithAlphaComponent:0.065];
-        t.navStroke     = [[NSColor labelColor] colorWithAlphaComponent:0.12];
-        t.navText       = [[NSColor labelColor] colorWithAlphaComponent:0.90];
-        t.plainFill     = [[NSColor labelColor] colorWithAlphaComponent:0.055];
-        t.plainStroke   = [[NSColor labelColor] colorWithAlphaComponent:0.10];
-        t.plainText     = [[NSColor labelColor] colorWithAlphaComponent:0.85];
-        t.primaryFill   = [[NSColor labelColor] colorWithAlphaComponent:0.055];
-        t.primaryText   = [[NSColor labelColor] colorWithAlphaComponent:0.85];
-    }
+    t.dark          = YES;
+    t.cardBG        = SRGB(14, 21, 18);
+    t.text          = SRGB(242, 247, 238);
+    t.secondary     = SRGB(185, 200, 182);
+    t.tertiary      = SRGB(147, 168, 143);
+    t.separator     = SRGB(34, 48, 42);
+    t.accent        = SRGB(200, 247, 81);
+    t.accentText    = SRGB(16, 26, 10);
+    t.modePillFill  = SRGB(24, 39, 29);
+    t.modePillText  = t.accent;
+    t.navFill       = SRGB(27, 38, 32);
+    t.navStroke     = SRGB(43, 58, 48);
+    t.navText       = SRGB(220, 235, 213);
+    t.plainFill     = SRGB(27, 38, 32);
+    t.plainStroke   = SRGB(43, 58, 48);
+    t.plainText     = SRGB(220, 235, 213);
+    t.primaryFill   = t.accent;
+    t.primaryText   = t.accentText;
     return t;
 }
 
-// Badge colours: level-tinted in dark, system colours in light.
-static void KBBadgeColors(const KBTheme *t, NSString *badge,
-                          NSColor **fill, NSColor **text) {
-    if (t->dark) {
-        if ([badge isEqualToString:@"N5"]) {
-            *fill = SRGB(27, 46, 31);
-            *text = SRGB(169, 232, 131);
-        } else if ([badge isEqualToString:@"N4"]) {
-            *fill = SRGB(26, 33, 64);
-            *text = SRGB(157, 182, 255);
-        } else {
-            *fill = SRGB(58, 26, 34);
-            *text = SRGB(255, 157, 176);
-        }
+// Level-tinted badges: N5 moss/lime, N4 navy/periwinkle, N3 plum/rose.
+static void KBBadgeColors(NSString *badge, NSColor **fill, NSColor **text) {
+    if ([badge isEqualToString:@"N5"]) {
+        *fill = SRGB(27, 46, 31);
+        *text = SRGB(169, 232, 131);
+    } else if ([badge isEqualToString:@"N4"]) {
+        *fill = SRGB(26, 33, 64);
+        *text = SRGB(157, 182, 255);
     } else {
-        *fill = [NSColor systemOrangeColor];
-        if ([badge isEqualToString:@"N5"]) {
-            *fill = [NSColor systemGreenColor];
-        } else if ([badge isEqualToString:@"N4"]) {
-            *fill = [NSColor systemBlueColor];
-        }
-        *text = [NSColor whiteColor];
+        *fill = SRGB(58, 26, 34);
+        *text = SRGB(255, 157, 176);
     }
 }
 
@@ -729,7 +691,7 @@ static NSEvent *HandleKey(NSEvent *event);
 - (void)drawRect:(NSRect)dirtyRect {
     if (!_card) return;
 
-    KBTheme theme = KBThemeMake(KBIsDarkAppearance(self.effectiveAppearance));
+    KBTheme theme = KBThemeMake();
     const KBTheme *t = &theme;
 
     if (_embedded) {
@@ -756,7 +718,7 @@ static NSEvent *HandleKey(NSEvent *event);
              t->modePillText, 1.4);
     NSString *badge = Str(_card, @"badge");
     NSColor *badgeFill = nil, *badgeText = nil;
-    KBBadgeColors(t, badge, &badgeFill, &badgeText);
+    KBBadgeColors(badge, &badgeFill, &badgeText);
     DrawPill(_badgePill, badgeFill, badge,
              SysFont(10.5, NSFontWeightBold), badgeText, 0.6);
 
