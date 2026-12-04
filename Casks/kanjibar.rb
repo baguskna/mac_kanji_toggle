@@ -1,6 +1,6 @@
 cask "kanjibar" do
-  version "1.0.5"
-  sha256 "422d5bd9f0533762ce56b6663fc8b01ed397c2052368392a8651ff67af54006b"
+  version "1.0.6"
+  sha256 "af94970b3c3c98d3a2062015a48cc57d9d4f9ddb609c00121f29628c68f230f5"
 
   url "https://github.com/baguskna/mac_kanji_toggle/releases/download/v#{version}/KanjiBar-#{version}.zip"
   name "KanjiBar"

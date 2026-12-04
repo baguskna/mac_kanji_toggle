@@ -4470,9 +4470,9 @@
     "pos": "godan verb",
     "meaning": "to get dry",
     "example": {
-      "jp": "のどが渇いた感じです。",
-      "kana": "のどがかわいたかんじです。",
-      "en": "My throat feels dry."
+      "jp": "洗濯物が乾きました。",
+      "kana": "せんたくものがかわきました。",
+      "en": "The laundry has dried."
     }
   },
   {
@@ -6436,11 +6436,11 @@
     "kana": "おりる",
     "level": 4,
     "pos": "ichidan verb",
-    "meaning": "to get down, to go; come down",
+    "meaning": "to go down, to descend",
     "example": {
-      "jp": "ここで降ります。",
-      "kana": "ここでおります。",
-      "en": "I'll get off here."
+      "jp": "階段を下ります。",
+      "kana": "かいだんをおります。",
+      "en": "I'll go down the stairs."
     }
   },
   {
@@ -6894,9 +6894,9 @@
     "pos": "godan verb",
     "meaning": "to be fixed",
     "example": {
-      "jp": "すぐに治りますか？",
+      "jp": "すぐに直りますか？",
       "kana": "すぐになおりますか？",
-      "en": "Will I get well soon?"
+      "en": "Will it be fixed soon?"
     }
   },
   {
