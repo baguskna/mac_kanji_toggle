@@ -129,12 +129,18 @@ func TestKotobaExampleHasKanaTranscript(t *testing.T) {
 	allowed := "。、！？「」…・ 　"
 	for _, level := range d.Levels {
 		for _, k := range d.Kotoba[level] {
-			if !isKanaText(k.Kana, allowed) {
-				t.Errorf("N%d kotoba %q: kana %q contains non-kana characters", level, k.Word, k.Kana)
+			if !isKanaText(k.Kana, "") {
+				t.Errorf("N%d kotoba %q: kana %q must be plain kana with no punctuation", level, k.Word, k.Kana)
 			}
 			if !isKanaText(k.Example.Kana, allowed) {
 				t.Errorf("N%d kotoba %q: example kana %q contains non-kana characters",
 					level, k.Word, k.Example.Kana)
+			}
+			for _, r := range k.Word {
+				if unicode.In(r, unicode.Han) && !strings.ContainsRune(k.Example.JP, r) {
+					t.Errorf("N%d kotoba %q: example %q does not contain headword kanji %q",
+						level, k.Word, k.Example.JP, string(r))
+				}
 			}
 		}
 	}

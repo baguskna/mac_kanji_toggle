@@ -15,7 +15,7 @@ Tools — Xcode is not required.
 
 ![Live panel](docs/panel-live.png)
 
-Current release: **1.0.4** — [release notes and download](https://github.com/baguskna/mac_kanji_toggle/releases/tag/v1.0.4).
+Current release: **1.0.7** — [release notes and download](https://github.com/baguskna/mac_kanji_toggle/releases/tag/v1.0.7).
 
 ## Install with Homebrew (recommended)
 

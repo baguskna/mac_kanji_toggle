@@ -2274,7 +2274,7 @@
     "pos": "adverb",
     "meaning": "without fail; certainly",
     "example": {
-      "jp": "明日は必ず行きます。",
+      "jp": "明日はかならず行きます。",
       "kana": "あしたはかならずいきます。",
       "en": "I will certainly go tomorrow."
     }
@@ -2358,7 +2358,7 @@
     "pos": "expression",
     "meaning": "thank you for the meal",
     "example": {
-      "jp": "とても美味しかったです。ごちそうさま。",
+      "jp": "とても美味しかったです。ご馳走様。",
       "kana": "とてもおいしかったです。ごちそうさま。",
       "en": "It was very delicious. Thank you for the meal."
     }
@@ -3138,7 +3138,7 @@
     "pos": "ichidan verb",
     "meaning": "to be broken, to break",
     "example": {
-      "jp": "この電話はこわれています。",
+      "jp": "この電話は壊れています。",
       "kana": "このでんわはこわれています。",
       "en": "This telephone is out of order."
     }
@@ -3186,7 +3186,7 @@
     "pos": "godan verb",
     "meaning": "to do (humble)",
     "example": {
-      "jp": "ご同情いたします。",
+      "jp": "ご同情致します。",
       "kana": "ごどうじょういたします。",
       "en": "Please accept my sympathies."
     }
@@ -3210,7 +3210,7 @@
     "pos": "noun",
     "meaning": "lie",
     "example": {
-      "jp": "彼はうそのつけない人です。",
+      "jp": "彼は嘘のつけない人です。",
       "kana": "かれはうそのつけないひとです。",
       "en": "He is incapable of telling a lie."
     }
@@ -3306,7 +3306,7 @@
     "pos": "ichidan verb",
     "meaning": "to catch, to arrest",
     "example": {
-      "jp": "そいつをつかまえて！",
+      "jp": "そいつを捕まえて！",
       "kana": "そいつをつかまえて！",
       "en": "Get him!"
     }
@@ -3342,7 +3342,7 @@
     "pos": "godan verb",
     "meaning": "to be set; fixed (v.i.)",
     "example": {
-      "jp": "さてこれで何もかもきまった。",
+      "jp": "さてこれで何もかも決まった。",
       "kana": "さてこれでなにもかもきまった。",
       "en": "Now everything is fixed."
     }
@@ -3534,7 +3534,7 @@
     "pos": "godan verb",
     "meaning": "to try one's best, to try hard, to persist",
     "example": {
-      "jp": "今度はがんばります。",
+      "jp": "今度は頑張ります。",
       "kana": "こんどはがんばります。",
       "en": "I'll try not to disappoint you next time."
     }
@@ -3630,9 +3630,9 @@
     "pos": "ichidan verb",
     "meaning": "to be sufficient; to be enough",
     "example": {
-      "jp": "物足りなかった。",
-      "kana": "ものたりなかった。",
-      "en": "I didn't eat enough."
+      "jp": "お金が足りなかった。",
+      "kana": "おかねがたりなかった。",
+      "en": "I didn't have enough money."
     }
   },
   {
@@ -3666,7 +3666,7 @@
     "pos": "godan verb",
     "meaning": "to disappear, to get lost",
     "example": {
-      "jp": "元気がなくなった。",
+      "jp": "元気が無くなった。",
       "kana": "げんきがなくなった。",
       "en": "I lost heart."
     }
@@ -3954,7 +3954,7 @@
     "pos": "noun",
     "meaning": "thing(s), matter(s), fact",
     "example": {
-      "jp": "見たことがあります。",
+      "jp": "見た事があります。",
       "kana": "みたことがあります。",
       "en": "I've seen it."
     }
@@ -4002,7 +4002,7 @@
     "pos": "い-adjective",
     "meaning": "wonderful; terrific",
     "example": {
-      "jp": "すばらしい人だった。",
+      "jp": "素晴らしい人だった。",
       "kana": "すばらしいひとだった。",
       "en": "He was a wonderful man."
     }
@@ -4326,7 +4326,7 @@
     "pos": "noun",
     "meaning": "within, inside",
     "example": {
-      "jp": "うちへ帰ります。",
+      "jp": "内へ帰ります。",
       "kana": "うちへかえります。",
       "en": "I'm going home."
     }
@@ -4386,7 +4386,7 @@
     "pos": "noun",
     "meaning": "greet(ing)",
     "example": {
-      "jp": "あいさつは大事だよ。",
+      "jp": "挨拶は大事だよ。",
       "kana": "あいさつはだいじだよ。",
       "en": "Greetings are important."
     }
@@ -5214,8 +5214,8 @@
     "pos": "ichidan verb",
     "meaning": "to (clean) tidy up (v.t.), to put away",
     "example": {
-      "jp": "ごみくず片づけて。",
-      "kana": "ごみくずかたづけて。",
+      "jp": "ごみくずを片付けて。",
+      "kana": "ごみくずをかたづけて。",
       "en": "Tidy up the litter!"
     }
   },
@@ -5274,7 +5274,7 @@
     "pos": "godan verb",
     "meaning": "to add (numbers)",
     "example": {
-      "jp": "2たす2は4です。",
+      "jp": "二足す二は四です。",
       "kana": "にたすにはよんです。",
       "en": "Two plus two is four."
     }
@@ -5310,7 +5310,7 @@
     "pos": "noun",
     "meaning": "full, to the utmost",
     "example": {
-      "jp": "こっちはいっぱいです。",
+      "jp": "こっちは一杯です。",
       "kana": "こっちはいっぱいです。",
       "en": "This one is full."
     }
@@ -5490,7 +5490,7 @@
     "pos": "godan verb",
     "meaning": "to ask; to visit; to hear (humble)",
     "example": {
-      "jp": "それでは後ほどうかがいます。",
+      "jp": "それでは後ほど伺います。",
       "kana": "それではのちほどうかがいます。",
       "en": "I'll see you later."
     }
@@ -5514,7 +5514,7 @@
     "pos": "noun",
     "meaning": "throat",
     "example": {
-      "jp": "のどが痛いです。",
+      "jp": "喉が痛いです。",
       "kana": "のどがいたいです。",
       "en": "I have a sore throat."
     }
@@ -5598,7 +5598,7 @@
     "pos": "adverb",
     "meaning": "very, considerably, quite",
     "example": {
-      "jp": "なかなかの学者だ。",
+      "jp": "中々の学者だ。",
       "kana": "なかなかのがくしゃだ。",
       "en": "He is very much a scholar."
     }
@@ -5610,7 +5610,7 @@
     "pos": "adverb",
     "meaning": "extremely",
     "example": {
-      "jp": "ずいぶんになりますね。",
+      "jp": "随分になりますね。",
       "kana": "ずいぶんになりますね。",
       "en": "It's been a long time."
     }
@@ -5754,7 +5754,7 @@
     "pos": "godan verb",
     "meaning": "to open, to become empty (vacant)",
     "example": {
-      "jp": "日曜日はあいてます。",
+      "jp": "日曜日は空いてます。",
       "kana": "にちようびはあいてます。",
       "en": "I'm free on Sunday."
     }
@@ -5778,7 +5778,7 @@
     "pos": "noun",
     "meaning": "~ Street, ~ Avenue",
     "example": {
-      "jp": "このとおりを行きましょう。",
+      "jp": "この通りを行きましょう。",
       "kana": "このとおりをいきましょう。",
       "en": "Let's go along this street."
     }
@@ -5826,7 +5826,7 @@
     "pos": "noun",
     "meaning": "good, advantage, in order to",
     "example": {
-      "jp": "勉強するために来てます。",
+      "jp": "勉強する為に来てます。",
       "kana": "べんきょうするためにきてます。",
       "en": "I come here to study."
     }
@@ -5982,7 +5982,7 @@
     "pos": "adverb",
     "meaning": "approximately; in most cases; in general; to begin with (same as もともと)",
     "example": {
-      "jp": "だいたい６時です。",
+      "jp": "大体六時です。",
       "kana": "だいたいろくじです。",
       "en": "It's almost six o'clock."
     }
@@ -6090,7 +6090,7 @@
     "pos": "godan verb",
     "meaning": "to slide, to slip",
     "example": {
-      "jp": "口がすべった。",
+      "jp": "口が滑った。",
       "kana": "くちがすべった。",
       "en": "My tongue slipped."
     }
@@ -6366,7 +6366,7 @@
     "pos": "noun",
     "meaning": "rural, countryside",
     "example": {
-      "jp": "私の家はいなかにあります。",
+      "jp": "私の家は田舎にあります。",
       "kana": "わたしのいえはいなかにあります。",
       "en": "My home is in the country."
     }
@@ -6462,7 +6462,7 @@
     "pos": "noun",
     "meaning": "reason; explanation",
     "example": {
-      "jp": "あるわけがない。",
+      "jp": "ある訳がない。",
       "kana": "あるわけがない。",
       "en": "No way!"
     }
@@ -6882,7 +6882,7 @@
     "pos": "noun",
     "meaning": "way, manner, kind",
     "example": {
-      "jp": "雨になるようです。",
+      "jp": "雨になる様です。",
       "kana": "あめになるようです。",
       "en": "It looks like rain."
     }
@@ -7206,7 +7206,7 @@
     "pos": "ichidan verb",
     "meaning": "to get wet",
     "example": {
-      "jp": "私は寒くてぬれています。",
+      "jp": "私は寒くて濡れています。",
       "kana": "わたしはさむくてぬれています。",
       "en": "I'm cold and wet."
     }
@@ -7566,7 +7566,7 @@
     "pos": "godan verb",
     "meaning": "humble expression for 行く and 来る",
     "example": {
-      "jp": "すぐそちらへまいります。",
+      "jp": "すぐそちらへ参ります。",
       "kana": "すぐそちらへまいります。",
       "en": "I'll be with you in a second."
     }
@@ -7914,7 +7914,7 @@
     "pos": "noun",
     "meaning": "cotton",
     "example": {
-      "jp": "この布はもめんでできている。",
+      "jp": "この布は木綿でできている。",
       "kana": "このぬのはもめんでできている。",
       "en": "This cloth is made of cotton."
     }
@@ -7962,7 +7962,7 @@
     "pos": "い-adjective",
     "meaning": "to be happy; to be glad",
     "example": {
-      "jp": "すごくうれしいです。",
+      "jp": "すごく嬉しいです。",
       "kana": "すごくうれしいです。",
       "en": "I'm very happy."
     }
@@ -7998,7 +7998,7 @@
     "pos": "adverb",
     "meaning": "fairly well, to a large extent, considerably, pretty much",
     "example": {
-      "jp": "駅まではだいぶあるよ。",
+      "jp": "駅までは大分あるよ。",
       "kana": "えきまではだいぶあるよ。",
       "en": "The station is pretty far."
     }
@@ -8077,7 +8077,7 @@
   },
   {
     "word": "すっと",
-    "kana": "ドアがすっとあいた。",
+    "kana": "すっと",
     "level": 4,
     "pos": "adverb",
     "meaning": "straight; quickly; quietly",
@@ -8089,7 +8089,7 @@
   },
   {
     "word": "すると",
-    "kana": "すると、あめがふりだした。",
+    "kana": "すると",
     "level": 4,
     "pos": "conjunction",
     "meaning": "and then; thereupon",
@@ -8101,7 +8101,7 @@
   },
   {
     "word": "できるだけ",
-    "kana": "できるだけはやくきてください。",
+    "kana": "できるだけ",
     "level": 4,
     "pos": "expression",
     "meaning": "as much as possible",
@@ -8113,7 +8113,7 @@
   },
   {
     "word": "だから",
-    "kana": "あめだから、いきません。",
+    "kana": "だから",
     "level": 4,
     "pos": "conjunction",
     "meaning": "so; therefore",
@@ -8125,7 +8125,7 @@
   },
   {
     "word": "または",
-    "kana": "コーヒーまたはおちゃはいかがですか。",
+    "kana": "または",
     "level": 4,
     "pos": "conjunction",
     "meaning": "or",
@@ -8137,7 +8137,7 @@
   },
   {
     "word": "おいでになる",
-    "kana": "せんせいはおいでになりますか。",
+    "kana": "おいでになる",
     "level": 4,
     "pos": "irregular verb",
     "meaning": "(hon.) to be; to come; to go",
@@ -8149,7 +8149,7 @@
   },
   {
     "word": "それほど",
-    "kana": "それほどたかくないです。",
+    "kana": "それほど",
     "level": 4,
     "pos": "adverb",
     "meaning": "to that extent",
@@ -8161,7 +8161,7 @@
   },
   {
     "word": "そんなに",
-    "kana": "そんなにしんぱいしないでください。",
+    "kana": "そんなに",
     "level": 4,
     "pos": "adverb",
     "meaning": "so much; like that",
@@ -8173,7 +8173,7 @@
   },
   {
     "word": "もうすぐ",
-    "kana": "もうすぐはるがきます。",
+    "kana": "もうすぐ",
     "level": 4,
     "pos": "adverb",
     "meaning": "soon",
@@ -8185,7 +8185,7 @@
   },
   {
     "word": "ガソリンスタンド",
-    "kana": "ガソリンスタンドでくるまにガソリンをいれます。",
+    "kana": "ガソリンスタンド",
     "level": 4,
     "pos": "noun",
     "meaning": "gas station",
@@ -8197,7 +8197,7 @@
   },
   {
     "word": "これから",
-    "kana": "これからべんきょうします。",
+    "kana": "これから",
     "level": 4,
     "pos": "adverb",
     "meaning": "from now on",
